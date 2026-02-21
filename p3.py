@@ -3,15 +3,11 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import LinearSVC
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
-
-# ---------------- Page Config ----------------
 st.set_page_config(
     page_title="AI Spam Email Detector",
     page_icon="📧",
     layout="centered"
 )
-
-# ---------------- Custom CSS ----------------
 st.markdown("""
 <style>
 .main {
@@ -42,12 +38,8 @@ h1, h2, h3 {
 }
 </style>
 """, unsafe_allow_html=True)
-
-# ---------------- Title ----------------
 st.title("📧 AI Spam Email Detector")
 st.write("Detect whether an email is **Spam or Not Spam** using Machine Learning")
-
-# ---------------- Data ----------------
 emails = [
 "Congratulations! You’ve won a free iPhone",
 "Claim your lottery prize now",
@@ -72,8 +64,6 @@ emails = [
 ]
 
 labels = [1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]
-
-# ---------------- Model ----------------
 vectorizer = TfidfVectorizer(
     lowercase=True,
     stop_words='english',
@@ -95,8 +85,6 @@ y_pred = svm_model.predict(X_test)
 acc = accuracy_score(y_test, y_pred)
 
 st.subheader(f"Model Accuracy: {round(acc*100,2)}%")
-
-# ---------------- User Input ----------------
 st.subheader("Check Your Email")
 
 user_input = st.text_area("Paste email content here")
@@ -112,7 +100,6 @@ if st.button("Detect Spam"):
             st.markdown('<div class="result-box spam">🚨 This Email is SPAM</div>', unsafe_allow_html=True)
         else:
             st.markdown('<div class="result-box notspam">✅ This Email is NOT SPAM</div>', unsafe_allow_html=True)
-
-# ---------------- Footer ----------------
 st.markdown("---")
 st.caption("Made with ❤️ using Streamlit & Machine Learning")
+
